@@ -12,8 +12,8 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 U = "/root/.claude/uploads/446d5a3f-407d-5d51-8cea-50e8348ad898/"
 F = {"03/06/2026": "d3153efd-output_etp_03062026_rst300_Rst400_rellenado_1_1.csv",
      "30/06/2026": "06781d19-output_etp_30062026_Rst400_rellenado_1_1.csv",
-     "22/07/2026": "e0ba0afe-output_etp_23072026_Rst400_rellenado_1_1.csv",
-     "13/08/2026": "9a6dce25-output_etp_12082026_Rst400_rellenado_1_1.csv"}
+     "22/07/2026": "bd279f23-output_etp_23072026_Rst400_rellenado_1_1.csv",
+     "13/08/2026": "c85098cc-output_etp_12082026_Rst400_rellenado_1_1.csv"}
 VOLS = list(F)
 ORDRE = ["ES+DV", "ES", "EM", "ELL", "C"]
 DIA = (5, 20)          # finestra de dia que s'aplica a l'ETp
