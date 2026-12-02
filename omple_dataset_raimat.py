@@ -22,9 +22,8 @@ DATA = "2026-06-03"
 COL_HC_MAX = 2          # hc_max_03062026
 
 # columna del full -> camp del fitxer de biophysical_traits
+# wc_hc i hc_wc no es copien: es recalculen com wc / hc_max
 MAPA = {"fc": "fc",
-        "hc_wc": "wc_hc",
-        "wc_hc": "wc_hc",
         "NDVI_mean": "CANOPY_NDVI",
         "NDVI_sd": "CANOPY_NDVI_std",
         "MTVI2_mean": "CANOPY_MTVI",
@@ -89,7 +88,7 @@ for r, x in zip(files, bt):
                          % (r, fid, x["Nom"]))
 print("comprovació d'ordre: els 208 identificadors de grup coincideixen")
 
-n_hc = n_falta = 0
+n_hc = n_falta = n_wc = 0
 sense_hc = []
 for r, x in zip(files, bt):
     for col, camp in MAPA.items():
@@ -105,14 +104,25 @@ for r, x in zip(files, bt):
     # 208 ceps, que amb aquesta correspondència coincideix en tots.
     t = int(x["tree"])
     k = t if t <= 106 else t - 1
-    if k in HC and HC[k] is not None:
-        ws.cell(r, C_HC, float(HC[k]))
+    h = HC.get(k)
+    if h is not None:
+        h = float(h)
+        ws.cell(r, C_HC, h)
         n_hc += 1
+        # la relació amplada/alçada es refà amb aquesta mateixa alçada i no
+        # es copia la del fitxer de biophysical_traits, que la calcula amb
+        # una alçada diferent
+        wc = num(x.get("wc"))
+        if wc is not None and h > 0:
+            ws.cell(r, CAPS["wc_hc"], wc / h)
+            ws.cell(r, CAPS["hc_wc"], wc / h)
+            n_wc += 1
     else:
         sense_hc.append(t)
 
 wb.save(OUT)
 print("hc assignada des de hc_max: %d ceps" % n_hc)
+print("wc_hc i hc_wc recalculades com wc / hc_max: %d ceps" % n_wc)
 if sense_hc:
     print("ceps sense hc_max:", sense_hc)
 if n_falta:
