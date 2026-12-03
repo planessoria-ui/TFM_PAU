@@ -13,13 +13,17 @@ import openpyxl
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 U = "/root/.claude/uploads/446d5a3f-407d-5d51-8cea-50e8348ad898/"
-F_DS = U + "7cefbdaf-DATASET_RAIMAT_1_1_1_2_1_2_1_1_1_1_1_1_1_1_1_1_1_1_1.xlsx"
-F_HC = U + "d5a6c6a2-hc_max_tots_els_vols_2.xlsx"
-F_BT = U + "9af3f52a-biophysical_traits_YIELD4CAST2026_covercrop_ZV_CV_03062026_1_2.csv"
+F_DS = U + "4d343b25-DATASET_RAIMAT_1_1_1_2_1_2_1_1_1_1_1_1_1_1_1_1_1_1_1_1.xlsx"
+F_HC = U + "eeb33009-hc_max_tots_els_vols_2.xlsx"
+F_BT = (U + "82da2612-biophysical_traits_YIELD4CAST2026_covercrop_"
+            "ZV_CV_29062026_v2_complet_2.csv")
 OUT = os.path.join(BASE, "DATASET_RAIMAT_omplert.xlsx")
 
-DATA = "2026-06-03"
-COL_HC_MAX = 2          # hc_max_03062026
+DATA = "2026-06-29"
+# les mesures de ZV i CV del 29 de juny es corresponen amb el vol del 30:
+# és la columna de hc_max que millor s'hi ajusta (biaix +0,089 m i error
+# quadràtic mitjà 0,254 m, contra +0,188 i 0,297 de la del 3 de juny)
+COL_HC_MAX = 3          # hc_max_30062026
 
 # columna del full -> camp del fitxer de biophysical_traits
 # wc_hc i hc_wc no es copien: es recalculen com wc / hc_max
