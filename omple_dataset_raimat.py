@@ -13,17 +13,17 @@ import openpyxl
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 U = "/root/.claude/uploads/446d5a3f-407d-5d51-8cea-50e8348ad898/"
-F_DS = U + "4d343b25-DATASET_RAIMAT_1_1_1_2_1_2_1_1_1_1_1_1_1_1_1_1_1_1_1_1.xlsx"
-F_HC = U + "eeb33009-hc_max_tots_els_vols_2.xlsx"
-F_BT = (U + "82da2612-biophysical_traits_YIELD4CAST2026_covercrop_"
-            "ZV_CV_29062026_v2_complet_2.csv")
+F_DS = U + "e79841c2-DATASET_RAIMAT_1_1_1_2_1_2_1_1_1_1_1_1_1_1_1_1_1_1_1_1.xlsx"
+F_HC = U + "62edf5ba-hc_max_tots_els_vols_2.xlsx"
+F_BT = (U + "39827189-biophysical_traits_YIELD4CAST2026_covercrop_"
+            "ZV_CV_20072026_v2_complet_2.csv")
 OUT = os.path.join(BASE, "DATASET_RAIMAT_omplert.xlsx")
 
-DATA = "2026-06-29"
-# les mesures de ZV i CV del 29 de juny es corresponen amb el vol del 30:
-# és la columna de hc_max que millor s'hi ajusta (biaix +0,089 m i error
-# quadràtic mitjà 0,254 m, contra +0,188 i 0,297 de la del 3 de juny)
-COL_HC_MAX = 3          # hc_max_30062026
+DATA = "2026-07-20"
+# les mesures de ZV i CV del 20 de juliol es corresponen amb el vol del 22,
+# que és també la columna de hc_max amb l'error quadràtic mitjà més baix
+# respecte de l'hc del processat d'aquella data (0,460 m)
+COL_HC_MAX = 4          # hc_max_22072026
 
 # columna del full -> camp del fitxer de biophysical_traits
 # wc_hc i hc_wc no es copien: es recalculen com wc / hc_max
@@ -63,9 +63,20 @@ for i in range(2, hw.max_row + 1):
 print("hc_max: %d ceps, de l'arbre %d al %d" % (len(HC), min(HC), max(HC)))
 
 # ------------------------------------------------- biophysical traits
-bt = [x for x in csv.DictReader(open(F_BT, encoding="utf-8-sig"), delimiter=";")
-      if x.get("tree")]
-print("biophysical_traits: %d ceps" % len(bt))
+def llegeix_csv(ruta):
+    """Alguns fitxers surten en UTF-8 i altres en la codificació de Windows."""
+    for enc in ("utf-8-sig", "cp1252"):
+        try:
+            with open(ruta, encoding=enc) as fh:
+                return [x for x in csv.DictReader(fh, delimiter=";")
+                        if x.get("tree")], enc
+        except UnicodeDecodeError:
+            continue
+    raise SystemExit("no s'ha pogut llegir " + ruta)
+
+
+bt, enc = llegeix_csv(F_BT)
+print("biophysical_traits: %d ceps (codificació %s)" % (len(bt), enc))
 
 # ------------------------------------------------------------ dataset
 wb = openpyxl.load_workbook(F_DS)
