@@ -13,17 +13,17 @@ import openpyxl
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 U = "/root/.claude/uploads/446d5a3f-407d-5d51-8cea-50e8348ad898/"
-F_DS = U + "e79841c2-DATASET_RAIMAT_1_1_1_2_1_2_1_1_1_1_1_1_1_1_1_1_1_1_1_1.xlsx"
-F_HC = U + "62edf5ba-hc_max_tots_els_vols_2.xlsx"
-F_BT = (U + "39827189-biophysical_traits_YIELD4CAST2026_covercrop_"
-            "ZV_CV_20072026_v2_complet_2.csv")
+F_DS = U + "cbf4ede7-DATASET_RAIMAT_1_1_1_2_1_2_1_1_1_1_1_1_1_1_1_1_1_1_1_1.xlsx"
+F_HC = U + "1c6d9476-hc_max_tots_els_vols_2.xlsx"
+F_BT = (U + "032ef825-biophysical_traits_YIELD4CAST2026_covercrop_"
+            "ZV_CV_12082026_v2_complet_2.csv")
 OUT = os.path.join(BASE, "DATASET_RAIMAT_omplert.xlsx")
 
-DATA = "2026-07-20"
-# les mesures de ZV i CV del 20 de juliol es corresponen amb el vol del 22,
-# que és també la columna de hc_max amb l'error quadràtic mitjà més baix
-# respecte de l'hc del processat d'aquella data (0,460 m)
-COL_HC_MAX = 4          # hc_max_22072026
+DATA = "2026-08-13"
+# les mesures de ZV i CV del 13 d'agost es corresponen amb el vol del 12:
+# és la columna de hc_max que millor s'hi ajusta per tots tres criteris
+# (correlació 0,719, biaix +0,090 m i error quadràtic mitjà 0,302 m)
+COL_HC_MAX = 5          # hc_max_12082026
 
 # columna del full -> camp del fitxer de biophysical_traits
 # wc_hc i hc_wc no es copien: es recalculen com wc / hc_max
