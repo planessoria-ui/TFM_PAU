@@ -4,7 +4,7 @@ Figures del model de bosc aleatori per al LAI.
 
   fig37_rf_esquema.png   com es parteixen les dades i què mesura cada prova
   fig38_rf_mecanica.png  com s'entrenen els arbres i com es combinen
-  fig39_rf_test.png      LAI mesurat contra LAI estimat als ceps de test
+  fig40_rf_test.png      LAI mesurat contra LAI estimat als ceps de test
 
 Tots els números surten de l'execució de rf_lai.py sobre
 DATASET_RAIMAT_entrenament.xlsx.
@@ -252,7 +252,7 @@ for s in ("top", "right"):
     b.spines[s].set_visible(False)
 
 fig.tight_layout()
-fig.savefig(os.path.join(OUT, "fig39_rf_test.png"), dpi=300,
+fig.savefig(os.path.join(OUT, "fig40_rf_test.png"), dpi=300,
             bbox_inches="tight", facecolor="white")
 plt.close(fig)
-print("fetes: fig37_rf_esquema.png, fig38_rf_mecanica.png, fig39_rf_test.png")
+print("fetes: fig37_rf_esquema.png, fig38_rf_mecanica.png, fig40_rf_test.png")
